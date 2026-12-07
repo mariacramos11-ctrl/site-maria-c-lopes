@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Projeto | Maria Clara</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #fff; color: #111; font-family: Arial, sans-serif; }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      min-height: 54px;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      padding: 8px 16px;
+      background: #ff739b;
+      color: #fff;
+    }
+    .topbar a {
+      width: max-content;
+      border: 1px solid rgba(255,255,255,.85);
+      border-radius: 3px;
+      padding: 7px 10px;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .topbar h1 { margin: 0; font-size: 18px; }
+    main { width: min(100%, 1100px); margin: 0 auto; }
+    .project-image { display: block; width: 100%; height: auto; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a href="portfolio.html" aria-label="Voltar ao portfólio">&larr; Projetos</a>
+    <h1 id="project-title">Projeto</h1>
+  </header>
+  <main>
+    <img class="project-image" id="project-image" src="" alt="">
+  </main>
+  <script>
+    const projects = {
+      mimas: { title: "Mima's", image: "midia/portfolio-mimas-full.png", alt: "Projeto completo da marca Mima's" },
+      nexa: { title: "Nexa", image: "midia/portfolio-nexa-full.png", alt: "Projeto completo da marca Nexa" },
+      pacoca: { title: "Paçoca Lopes", image: "midia/portfolio-pacoca-full.png", alt: "Projeto completo da marca Paçoca Lopes" },
+      yby: { title: "YBY", image: "midia/portfolio-yby-full.png", alt: "Projeto completo da marca YBY" },
+      coruja: { title: "Residencial Coruja Buraqueira", image: "midia/portfolio-coruja-full.png", alt: "Projeto completo do Residencial Coruja Buraqueira" }
+    };
+    const key = new URLSearchParams(window.location.search).get("projeto");
+    const project = projects[key] || projects.mimas;
+    document.title = project.title + " | Maria Clara";
+    document.getElementById("project-title").textContent = project.title;
+    const image = document.getElementById("project-image");
+    image.src = project.image;
+    image.alt = project.alt;
+  </script>
+</body>
+</html>
